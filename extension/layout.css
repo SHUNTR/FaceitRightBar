@@ -1,0 +1,32 @@
+/* Keep the original grid rows, spacing, scroll containers and text direction. */
+@media (min-width: 1080px) {
+  :is(html[data-shell="shell"] [class*="_frame"], [data-geometry="shell"], [data-navigation-shell-root]):has(> [data-slot="controls"]):has(> [data-slot="canvas"]) {
+    grid-template-columns: minmax(0, 1fr) 224px !important;
+    grid-template-areas:
+      "client client"
+      "hmessg navbar"
+      "canvas navbar"
+      "bottom bottom" !important;
+  }
+
+  /* Standalone navigation shell. CSS module prefixes vary between builds. */
+  [class*="_root"]:has(> [class*="_controls"]):has(> [class*="_canvas"]):has(> [class*="_banner"]) {
+    grid-template-columns: minmax(0, 1fr) var(--navigation-shell-rail-inline-size, 224px) !important;
+    grid-template-areas: "banner controls" "canvas controls" !important;
+  }
+}
+
+@media (max-width: 1079.98px) {
+  [class*="_popup"]:is([class*="_panel"], [class*="_narrow"]):has([class*="_navigation"]) {
+    inset-inline-start: auto !important;
+    inset-inline-end: var(--f-space-s, 8px) !important;
+  }
+
+  [class*="_popup"][class*="_narrow"]:has([class*="_navigation"]) {
+    inset-inline-end: var(--f-space-m, 16px) !important;
+  }
+}
+
+[data-fod-shift] {
+  translate: var(--fod-x) 0 !important;
+}

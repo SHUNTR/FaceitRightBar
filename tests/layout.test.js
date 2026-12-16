@@ -67,6 +67,18 @@ for (const engine of [chromium, firefox]) {
     };
     await check('[data-slot=controls]', 1052);
     await check('main', 4);
+    // The chat trigger disappears when the chat column opens.
+    await page.evaluate(() => {
+      document.querySelector('main').insertAdjacentHTML('beforeend',
+        '<div class="MainHeader__MatchroomActionsContainer"><div class="MatchroomActions__ButtonGroup">' +
+        '<div class="Tooltip__Holder"><button id="chat"><svg></svg></button></div>' +
+        '<div class="Tooltip__Holder"><button id="share"><svg></svg></button></div>' +
+        '<button id="more"><svg></svg></button></div></div>');
+    });
+    const label = id => page.locator(id).evaluate(el => getComputedStyle(el, '::after').content);
+    assert.equal(await label('#chat'), '"Открыть чат"');
+    await page.locator('#chat').evaluate(el => el.parentElement.remove());
+    assert.equal(await label('#share'), 'none');
     await open('#friends', 232);
     await check('.menu_positioner', 848);
     await page.locator('[role=menu]').click();

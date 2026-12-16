@@ -1,5 +1,34 @@
 /* Keep the original grid rows, spacing, scroll containers and text direction. */
 @media (min-width: 1080px) {
+  /* The collapsed chat adds a second tooltip before the share action.
+     Keep the native button, including its keyboard and click handlers. */
+  [class*="MainHeader__MatchroomActionsContainer"]
+  [class*="Tooltip__Holder"]:has(+ [class*="Tooltip__Holder"] button)
+  button:has(svg) {
+    inline-size: auto !important;
+    min-inline-size: max-content;
+    padding-inline: 10px !important;
+    gap: 6px;
+    color: #ff722e !important;
+    background: #ff550014 !important;
+    border-radius: 6px;
+  }
+
+  [class*="MainHeader__MatchroomActionsContainer"]
+  [class*="Tooltip__Holder"]:has(+ [class*="Tooltip__Holder"] button)
+  button:has(svg)::after {
+    content: "Chat";
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  :lang(ru) [class*="MainHeader__MatchroomActionsContainer"]
+  [class*="Tooltip__Holder"]:has(+ [class*="Tooltip__Holder"] button)
+  button:has(svg)::after {
+    content: "Открыть чат";
+  }
+
   :is(html[data-shell="shell"] [class*="_frame"], [data-geometry="shell"], [data-navigation-shell-root]):has(> [data-slot="controls"]):has(> [data-slot="canvas"]) {
     grid-template-columns: minmax(0, 1fr) 224px !important;
     grid-template-areas:
